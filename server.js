@@ -6,7 +6,6 @@ const WebSocket = require("ws");
 const app = express();
 const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
-
 app.use(express.static("public"));
 
 // Local and Render configuration
@@ -52,26 +51,22 @@ function broadcastState() {
   });
 }
 
-// Collect and broadcast spectator names and count
+// Broadcast spectator names and count
 function broadcastSpectators() {
-  const spectators = [];
-
-  wss.clients.forEach(client => {
-    if (
+  const names = Array.from(wss.clients)
+    .filter(client =>
       client.readyState === WebSocket.OPEN &&
       client.authenticated &&
       client.role === "spectator"
-    ) {
-      spectators.push(client.playerName);
-    }
-  });
+    )
+    .map(client => client.playerName);
 
   wss.clients.forEach(client => {
     if (client.authenticated) {
       send(client, {
         type: "spectators",
-        count: spectators.length,
-        names: spectators
+        count: names.length,
+        names
       });
     }
   });
@@ -98,7 +93,6 @@ wss.on("connection", ws => {
 
     if (!data || typeof data !== "object") return;
 
-    // Player authentication
     if (data.type === "login") {
       if (ws.authenticated) return;
 
@@ -142,15 +136,12 @@ wss.on("connection", ws => {
 
       console.log(`${ws.playerName} joined as ${ws.role}`);
 
-      // Update spectator information
       broadcastSpectators();
-
       return;
     }
 
     if (!ws.authenticated) return;
 
-    // Place a game piece
     if (data.type === "place") {
       const index = data.index;
 
@@ -172,7 +163,6 @@ wss.on("connection", ws => {
 
     } else if (data.type === "reset") {
 
-      // Only active players may reset a match
       if (
         (ws.role !== "X" && ws.role !== "O") ||
         players[ws.role] !== ws
@@ -183,14 +173,9 @@ wss.on("connection", ws => {
     }
   });
 
-  // Handle disconnected players and spectators
   ws.on("close", () => {
     if (players.X === ws) players.X = null;
     if (players.O === ws) players.O = null;
-
-    if (ws.authenticated) {
-      console.log(`${ws.playerName} disconnected`);
-    }
 
     broadcastState();
     broadcastSpectators();
@@ -201,7 +186,6 @@ wss.on("connection", ws => {
   });
 });
 
-// Compatible with local hosting and Render
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on port ${PORT}`);
 });
