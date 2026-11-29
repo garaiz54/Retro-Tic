@@ -1,0 +1,259 @@
+
+/* Lecture 7: Ethan Garaizar */
+/* Retro Arcade Edition */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Courier New", monospace;
+  text-align: center;
+  margin: 0;
+  padding: 25px 15px;
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at center,
+    #193322,
+    #080e09 75%
+  );
+  color: #a4f59b;
+}
+
+/* CRT scanline effect */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Arcade title */
+
+h1 {
+  font-size: clamp(26px, 5vw, 42px);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin: 15px 0 25px;
+  color: #a4f59b;
+  text-shadow:
+    3px 3px #315c32,
+    0 0 15px rgba(164, 245, 155, 0.4);
+}
+
+h1::before {
+  content: "By Ethan Garaizar";
+  display: block;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #739d70;
+  margin-bottom: 12px;
+  text-shadow: none;
+}
+
+/* Login terminal */
+
+#login {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  padding: 18px;
+  border: 2px solid #527a4d;
+  background: #101d12;
+  box-shadow: 5px 5px #050805;
+}
+
+#login input {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 12px;
+  margin: 5px;
+  width: 190px;
+  max-width: 100%;
+  background: #080f09;
+  color: #a4f59b;
+  border: 2px solid #527a4d;
+  border-radius: 0;
+  outline: none;
+}
+
+#login input::placeholder {
+  color: #789b72;
+  text-transform: uppercase;
+}
+
+#login input:focus {
+  border-color: #a4f59b;
+  box-shadow: 0 0 10px #416f3c;
+}
+
+/* Classic arcade buttons */
+
+#login button,
+#resetBtn {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 12px 22px;
+  margin: 5px;
+  color: #102315;
+  background: #a4f59b;
+  border: 2px solid #c2ffbc;
+  border-radius: 0;
+  box-shadow: 4px 4px #42683e;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+#login button:hover:not(:disabled),
+#resetBtn:hover:not(:disabled) {
+  background: #d1ffca;
+  box-shadow: 4px 4px #42683e,
+              0 0 15px #527a4d;
+}
+
+#login button:active:not(:disabled),
+#resetBtn:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed !important;
+}
+
+button:focus-visible {
+  outline: 2px dashed #ffffff;
+  outline-offset: 5px;
+}
+
+/* Player information */
+
+#role {
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #83ae7d;
+  margin-bottom: 15px;
+}
+
+/* Turn indicator */
+
+#status {
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #baffac;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px #527a4d;
+}
+
+/* Retro game board */
+
+#board {
+  display: block;
+  box-sizing: content-box;
+  width: min(500px, calc(90vw - 24px));
+  height: auto;
+  margin: 20px auto 28px;
+  background: #a9c4a0;
+  border: 6px ridge #74966a;
+  outline: 2px solid #395837;
+  cursor: crosshair;
+  touch-action: manipulation;
+  box-shadow:
+    8px 8px #050805,
+    0 0 30px rgba(164, 245, 155, 0.15);
+}
+
+/* Reset control */
+
+#resetBtn {
+  min-width: 190px;
+  background: #182e1b;
+  color: #a4f59b;
+  border-color: #83ae7d;
+}
+
+#resetBtn:hover:not(:disabled) {
+  background: #315c32;
+  color: #d1ffca;
+}
+
+/* Error messages */
+
+#notice {
+  color: #ff7777;
+  font-size: 14px;
+  font-weight: bold;
+  min-height: 1.2em;
+  margin: 12px auto;
+  text-shadow: 0 0 8px #783232;
+}
+
+p {
+  color: #83ae7d;
+  line-height: 1.5;
+}
+
+/* Mobile support */
+
+@media (max-width: 600px) {
+  body {
+    padding: 15px 10px;
+  }
+
+  h1 {
+    letter-spacing: 2px;
+  }
+
+  #login {
+    padding: 12px;
+  }
+
+  #login input {
+    display: block;
+    width: 100%;
+    margin: 10px auto;
+  }
+
+  #login button {
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  #status {
+    font-size: 20px;
+  }
+
+  #role {
+    font-size: 13px;
+  }
+
+  #board {
+    border-width: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}

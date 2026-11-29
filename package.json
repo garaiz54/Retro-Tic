@@ -1,0 +1,9 @@
+{
+  "name": "lecture-7-multiplayer-tic-tac-toe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lecture 7 multiplayer Tic Tac Toe with Express and WebSockets",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "check": "node --check server.js && node --check public/client.js" },
+  "dependencies": { "express": "^4.21.2", "ws": "^8.18.0" }
+}
