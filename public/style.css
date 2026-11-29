@@ -1,4 +1,3 @@
-
 /* Lecture 7: Ethan Garaizar */
 /* Retro Arcade Edition */
 
@@ -118,8 +117,9 @@ h1::before {
 #login button:hover:not(:disabled),
 #resetBtn:hover:not(:disabled) {
   background: #d1ffca;
-  box-shadow: 4px 4px #42683e,
-              0 0 15px #527a4d;
+  box-shadow:
+    4px 4px #42683e,
+    0 0 15px #527a4d;
 }
 
 #login button:active:not(:disabled),
@@ -193,6 +193,62 @@ button:focus-visible {
   color: #d1ffca;
 }
 
+/* Live spectator terminal */
+
+#spectatorPanel {
+  width: min(500px, 100%);
+  margin: 0 auto 20px;
+  padding: 12px 16px;
+  background: #101d12;
+  border: 2px solid #527a4d;
+  box-shadow: 5px 5px #050805;
+  text-align: left;
+}
+
+#spectatorPanel h2 {
+  margin: 0 0 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #527a4d;
+  color: #a4f59b;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#spectatorCount {
+  color: #c2ffbc;
+  text-shadow: 0 0 10px #527a4d;
+}
+
+#spectatorList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#spectatorList li {
+  max-width: 100%;
+  color: #a4f59b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+#spectatorList li::before {
+  content: "● ";
+  color: #83ae7d;
+}
+
+#spectatorList li.empty-spectators {
+  color: #83ae7d;
+}
+
+#spectatorList li.empty-spectators::before {
+  content: none;
+}
+
 /* Error messages */
 
 #notice {
@@ -212,6 +268,7 @@ p {
 /* Mobile support */
 
 @media (max-width: 600px) {
+
   body {
     padding: 15px 10px;
   }
@@ -245,6 +302,14 @@ p {
 
   #board {
     border-width: 4px;
+  }
+
+  #spectatorPanel {
+    padding: 10px;
+  }
+
+  #spectatorPanel h2 {
+    font-size: 14px;
   }
 }
 
