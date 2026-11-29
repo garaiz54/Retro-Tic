@@ -1,27 +1,87 @@
-<!--Lecture 7: Ethan Garaizar-->
+<!-- Lecture 7: Ethan Garaizar -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
   <title>Two Player Tic Tac Toe</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
   <h1>Two Player Tic Tac Toe</h1>
 
-  <!-- First name and game password: Lecture 7, page 42 -->
+  <!-- Login panel -->
+
   <div id="login">
-    <input id="nameInput" placeholder="First Name" aria-label="First name" maxlength="24">
-    <input id="passwordInput" type="password" placeholder="Password" aria-label="Game password">
+
+    <input
+      id="nameInput"
+      placeholder="First Name"
+      aria-label="First name"
+      maxlength="24">
+
+    <input
+      id="passwordInput"
+      type="password"
+      placeholder="Password"
+      aria-label="Game password">
+
     <button id="joinBtn">Join Game</button>
+
   </div>
 
+  <!-- Player information -->
+
   <div id="role" aria-live="polite"></div>
-  <div id="status" aria-live="polite">Connecting to server...</div>
-  <canvas id="board" width="600" height="600" aria-label="Tic Tac Toe game board"></canvas>
-  <button id="resetBtn" disabled>Reset Game</button>
+
+  <div id="status" aria-live="polite">
+    Connecting to server...
+  </div>
+
+  <!-- Live spectator panel -->
+
+  <section
+    id="spectatorPanel"
+    aria-labelledby="spectatorHeading"
+    hidden>
+
+    <h2 id="spectatorHeading">
+      Spectators Online:
+      <span id="spectatorCount" aria-live="polite">0</span>
+    </h2>
+
+    <ul
+      id="spectatorList"
+      aria-label="Spectator names"
+      aria-live="polite">
+    </ul>
+
+  </section>
+
+  <!-- Game board -->
+
+  <canvas
+    id="board"
+    width="600"
+    height="600"
+    aria-label="Tic Tac Toe game board">
+  </canvas>
+
+  <button id="resetBtn" disabled>
+    Reset Game
+  </button>
+
   <p id="notice" role="alert"></p>
+
   <script src="client.js"></script>
+
 </body>
+
 </html>
